@@ -1,4 +1,4 @@
-class product{
+class Product{
   final String id;
   final String name;
   final String brand;
@@ -9,7 +9,7 @@ class product{
   final List<String> colors;
   final String iconName;
 
-  product({
+  Product({
     required this.id,
     required this.name,
     required this.brand,
@@ -31,7 +31,7 @@ class product{
     'colors':colors,
     'iconName':iconName,
   };
-  factory product.fromJson(Map<String,dynamic>json)=>product(
+  factory Product.fromJson(Map<String,dynamic>json)=>Product(
     id:json['id'],
     name:json['name'],
     brand:json['brand'],

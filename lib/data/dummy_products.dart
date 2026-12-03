@@ -1,6 +1,6 @@
 import '../models/product.dart';
-final List<product> bytelyproducts=[
-  product(
+final List<Product> bytelyproducts=[
+  Product(
     id:'p1',
     name:'ProBook X15 Laptop',
     brand:'Asus',
@@ -11,7 +11,7 @@ final List<product> bytelyproducts=[
     colors:['Slate Gray','Silver'],
     iconName:'laptop',
   ),
-  product(
+  Product(
     id:'p2',
     name:'Galaxy Nova 5G',
     brand:'Samsung',
@@ -22,7 +22,7 @@ final List<product> bytelyproducts=[
     colors:['Midnight Black','Ice Blue'],
     iconName:'Phone',
   ),
-  product(
+  Product(
     id:'p3',
     name:'SonicPods Pro ANC',
     brand:'Sony',
@@ -33,7 +33,7 @@ final List<product> bytelyproducts=[
     colors:['Matte Black','Pearl White'],
     iconName:'Headphones',
   ),
-  product(
+  Product(
     id:'p4',
     name:'PulseFit Watch Ultra',
     brand:'Garmin',
@@ -44,7 +44,7 @@ final List<product> bytelyproducts=[
     colors:['Titanium','Orange'],
     iconName:'Watch',
   ),
-  product(
+  Product(
     id:'p5',
     name:'MechaKey RGB keyboard',
     brand:'Logitech',
@@ -55,7 +55,7 @@ final List<product> bytelyproducts=[
     colors:['Carbon Black','White'],
     iconName:'Keyboard',
   ),
-  product(
+  Product(
     id:'p6',
     name:'ThunderCharge 100w Hub',
     brand:'Anker',
