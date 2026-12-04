@@ -1,6 +1,7 @@
 import 'package:bytely_mart/screens/detail_screen.dart';
 import 'package:flutter/material.dart';
 import '../data/dummy_products.dart';
+import 'cart_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const new({super.key});
@@ -13,7 +14,18 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Bytely Mart')),
+      appBar: AppBar(
+        title: const Text('Bytely Mart'),
+        actions:[
+          IconButton(
+            icon:const Icon(Icons.shopping_cart),
+            onPressed:(){
+              Navigator.push(context,
+              MaterialPageRoute(builder: (_)=>const CartScreen()),);
+            },
+          ),
+        ],),
+      
       body: ListView.builder(
         itemCount: bytelyproducts.length,
         itemBuilder: (context,index){

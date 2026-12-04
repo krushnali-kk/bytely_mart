@@ -39,7 +39,7 @@ class Product{
     price:json['price'],
     specs:json['specs'],
     warranty:json['warranty'],
-    colors:json['colors'],
+    colors:List<String>.from(json['colors']),
     iconName:json['iconName'],
   );
 }
