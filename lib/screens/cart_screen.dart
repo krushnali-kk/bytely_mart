@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../models/product.dart';
 import '../services/local_storage_service.dart';
+import 'checkout_screen.dart';
+
 class CartScreen extends StatefulWidget {
   const new({super.key});
 
@@ -84,13 +86,20 @@ class _CartScreenState extends State<CartScreen> {
                         style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                       ),
                       ElevatedButton(
-                        onPressed: () async {
-                          await LocalStorageService.clearCart();
-                          _loadCart();
-                          if (!context.mounted) return;
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(content: Text('Order Placed! Cart Cleared.')),
+                        onPressed: () async{
+                          final orderPlaced=await Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder:(_)=>CheckoutScreen(itemCount: cartItems.length, totalAmount: totalAmount),
+                            ),
                           );
+                          if(orderPlaced==true){
+                            _loadCart();
+                            if(!context.mounted) return;
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(content: Text('order Placed Successfully')),
+                            );
+                          }
                         },
                         child: const Text('Place Order'),
                       ),
